@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>Mission décollage · Atelier DOM</title>
+  <meta name="description" content="Prépare le lancement d’une fusée avec six systèmes et un pupitre de commandes. Un atelier DOM dans la continuité de Tape le pad.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="cockpit.js" defer></script>
+  <script src="assistance.js" defer></script>
+</head>
+<body>
+  <header class="entete">
+    <div class="identite">
+      <img src="assets/edenschool.png" width="70" height="33" alt="EDEN School">
+      <span>ATELIER DOM</span>
+    </div>
+    <a href="../02_TP_guide_Cockpit.pdf">Le TP guidé</a>
+  </header>
+
+  <main>
+    <div class="introduction">
+      <h1>Mission décollage<span>.</span></h1>
+      <p>Active le contact et les six systèmes. À toi de lancer la fusée.</p>
+    </div>
+
+    <section class="cockpit" aria-label="Pupitre de lancement">
+      <div class="ecrans">
+        <section class="vue" aria-label="Vue extérieure de la fusée">
+          <div class="vue-entete">
+            <h2>VUE EXTÉRIEURE</h2>
+            <span id="etat-vol">AU SOL</span>
+          </div>
+
+          <div class="scene" id="scene">
+            <div class="etoiles" aria-hidden="true"></div>
+            <div class="montagne lointaine" aria-hidden="true"></div>
+            <div class="montagne proche" aria-hidden="true"></div>
+            <div class="sol" aria-hidden="true"></div>
+            <div class="tour" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="passerelle" aria-hidden="true"></div>
+            <div class="base" aria-hidden="true"></div>
+            <div class="fusee" id="fusee" role="img" aria-label="Fusée sur sa plateforme">
+              <div class="ailette gauche"></div>
+              <div class="ailette droite"></div>
+              <div class="reacteur"></div>
+              <div class="corps">
+                <div class="ogive"></div>
+                <div class="hublot"></div>
+                <div class="inscription">EDEN</div>
+                <div class="bande"></div>
+              </div>
+              <div class="flamme"><i></i></div>
+            </div>
+            <div class="halo" aria-hidden="true"></div>
+          </div>
+
+          <div class="vue-pied">
+            <span>PLATEFORME DE LANCEMENT</span>
+            <span id="position-fusee">Fusée au repos</span>
+          </div>
+        </section>
+
+        <div class="petites-commandes">
+          <button type="button" class="contact" id="contact" aria-pressed="false">
+            <span class="symbole-contact" aria-hidden="true"></span>
+            <span class="contact-libelle">Mettre le contact</span>
+            <span class="pastille" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="reinitialiser" id="reinitialiser">Réinitialiser</button>
+        </div>
+        <div class="liaison"><span id="statut-contact">Alimentation coupée</span><span class="trait"></span></div>
+      </div>
+
+      <div class="systemes">
+        <section class="groupe navigation" aria-labelledby="titre-navigation">
+          <div class="groupe-entete">
+            <h2 id="titre-navigation">Navigation</h2>
+            <button type="button" class="action-groupe" id="liaison">Liaison sol</button>
+            <button type="button" class="action-groupe" id="navigation">Tout activer</button>
+          </div>
+          <div class="commandes">
+            <button type="button" class="commande liaison-sol" aria-pressed="false" aria-label="Radio">
+              <span class="dessin radio" aria-hidden="true"><i></i></span>
+              <span class="nom">Radio</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+            <button type="button" class="commande liaison-sol" aria-pressed="false" aria-label="Radar">
+              <span class="dessin radar" aria-hidden="true"><i></i></span>
+              <span class="nom">Radar</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+            <button type="button" class="commande" aria-pressed="false" aria-label="Guidage">
+              <span class="dessin guidage" aria-hidden="true"><i></i></span>
+              <span class="nom">Guidage</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="groupe propulsion" aria-labelledby="titre-propulsion">
+          <div class="groupe-entete">
+            <h2 id="titre-propulsion">Propulsion</h2>
+            <button type="button" class="action-groupe" id="propulsion">Tout activer</button>
+          </div>
+          <div class="commandes">
+            <button type="button" class="commande" aria-pressed="false" aria-label="Réservoir">
+              <span class="dessin reservoir" aria-hidden="true"><i></i></span>
+              <span class="nom">Réservoir</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+            <button type="button" class="commande" aria-pressed="false" aria-label="Pompes">
+              <span class="dessin pompes" aria-hidden="true"><i></i></span>
+              <span class="nom">Pompes</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+            <button type="button" class="commande" aria-pressed="false" aria-label="Moteur">
+              <span class="dessin moteur" aria-hidden="true"><i></i></span>
+              <span class="nom">Moteur</span>
+              <span class="indicateur"><span class="voyant" aria-hidden="true"></span><span class="etat">Inactif</span></span>
+            </button>
+          </div>
+        </section>
+
+        <div class="progression">
+          <label for="verification">Systèmes actifs</label>
+          <strong id="compteur">0 / 6</strong>
+          <progress id="verification" value="0" max="6">0 sur 6</progress>
+        </div>
+      </div>
+
+      <div class="depart">
+        <div class="message-depart">
+          <p id="message" role="status" aria-live="polite">Contact et six systèmes à activer.</p>
+          <span id="detail-depart">Tu peux activer chaque système ou un groupe entier.</span>
+        </div>
+        <button type="button" class="decollage" id="decollage" aria-describedby="message" disabled>Décollage</button>
+      </div>
+    </section>
+    <footer>
+      <p>Clique sur un système pour changer son état.</p>
+      <span>Mission décollage · DOM</span>
+    </footer>
+  </main>
+</body>
+</html>
